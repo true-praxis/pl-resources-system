@@ -1,0 +1,40 @@
+mutation CreateCourse($title: String!, $description: String!, $type: String!, $credits: Int) @auth(level: USER) {
+  course_insert(data: {
+    title: $title,
+    description: $description,
+    type: $type,
+    creditsOffered: $credits
+  })
+}
+
+query ListEnrollments @auth(level: USER) {
+  enrollments(where: {user: {id: {eq_expr: "auth.uid"}}}) {
+    status
+    attendanceVerified
+    session {
+      startTime
+      endTime
+      course {
+        title
+      }
+    }
+  }
+}
+
+mutation SubmitEvaluation($enrollmentId: UUID!, $rating: Int!, $comments: String!) @auth(level: USER) {
+  evaluation_insert(data: {
+    enrollmentId: $enrollmentId,
+    userId_expr: "auth.uid",
+    rating: $rating,
+    feedbackComments: $comments,
+    submissionDate_expr: "request.time"
+  })
+}
+
+query GetCourseSessions($courseId: UUID!) @auth(level: PUBLIC) {
+  sessions(where: {courseId: {eq: $courseId}}) {
+    startTime
+    endTime
+    capacity
+  }
+}

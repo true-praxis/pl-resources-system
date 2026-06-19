@@ -1,0 +1,37 @@
+type User @table {
+  name: String!
+  email: String!
+  role: String!
+  department: String
+  schoolLocation: String
+}
+
+type Course @table {
+  title: String!
+  description: String!
+  type: String!
+  creditsOffered: Int
+  instructor: User
+}
+
+type Session @table {
+  startTime: Timestamp!
+  endTime: Timestamp!
+  capacity: Int!
+  course: Course!
+}
+
+type Enrollment @table {
+  status: String!
+  attendanceVerified: Boolean
+  user: User!
+  session: Session!
+}
+
+type Evaluation @table {
+  rating: Int!
+  feedbackComments: String!
+  submissionDate: Timestamp!
+  enrollment: Enrollment!
+  user: User!
+}

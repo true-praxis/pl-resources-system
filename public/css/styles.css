@@ -1,0 +1,65 @@
+:root {
+  --ocs-light-blue: #51AEE1;
+  --ocs-dark-blue: #004E75;
+  --ocs-orange: #FF9902;
+}
+
+/* OCS Text Colors */
+.ocs-light-blue-text {
+  color: var(--ocs-light-blue) !important;
+}
+.ocs-dark-blue-text {
+  color: var(--ocs-dark-blue) !important;
+}
+.ocs-orange-text {
+  color: var(--ocs-orange) !important;
+}
+/* OCS Background Colors */
+.ocs-light-blue-background {
+  background-color: var(--ocs-light-blue) !important;
+}
+.ocs-dark-blue-background {
+  background-color: var(--ocs-dark-blue) !important;
+}
+.ocs-orange-background {
+  background-color: var(--ocs-orange) !important;
+}
+/* OCS Border Colors */
+.ocs-light-blue-border {
+  border-color: var(--ocs-light-blue) !important;
+}
+.ocs-dark-blue-border {
+  border-color: var(--ocs-dark-blue) !important;
+}
+.ocs-orange-border {
+  border-color: var(--ocs-orange) !important;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+.navbar,
+.nav-link,
+.dropdown-item,
+.card,
+.table,
+.alert {
+  font-family: 'Lexend', sans-serif !important;
+}
+
+/* Quill Rich Text Editor */
+.quill-editor {
+  height: 180px;
+}
+
+.quill-editor-large {
+  height: 260px;
+}
+
+.ql-container {
+  font-family: 'Lexend', sans-serif !important;
+  font-size: 1rem;
+}

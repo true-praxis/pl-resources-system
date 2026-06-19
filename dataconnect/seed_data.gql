@@ -1,0 +1,26 @@
+mutation CreateDemoData @transaction {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      name: "Alice Smith",
+      email: "alice@example.com",
+      role: "student"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      name: "Bob Jones",
+      email: "bob@example.com",
+      role: "instructor"
+    }
+  ])
+  course_insertMany(data: [
+    {
+      id: "660e8400-e29b-41d4-a716-446655440000",
+      title: "Introduction to GraphQL",
+      description: "Learn the basics of GraphQL.",
+      type: "Computer Science",
+      creditsOffered: 3,
+      instructorId: "550e8400-e29b-41d4-a716-446655440001"
+    }
+  ])
+}
